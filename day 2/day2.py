@@ -1,7 +1,13 @@
 traversal ="roygbv"
-inputstring ="obbvb"
+inputstring ="yrrvrrrrggrrvogvryryvrgryvyoroyrvrygrrooyggvgrgygooyrrgryoryovryryrrrrrggoryoryryrrvvrrogrryrrvrrrrogvgogrgrggyyyoryrrrvroyoyogvrrrrovgogyyrryorovovyrvovroryroyryryvrrvrrryvoyrgyyyrorgyvrogrvrgrvyvyvryrgyvrrygyryvgvvryyvyyvgrgogoryryrvgrogryrogorgrrrrrgoyvryvrororgvrooryrgyyvvooyyvorvrroovoggyyyvrvvyvyrrgrrgrvrvvyyyryygygrrgvrorryvrryyyrrooovgvggroryorgrrogryrvryoggvorgvyyryyygoorvooryorgryrryvrogyorrryvgvrvvyyryyygvyvoorrgvrgyyryryyrvorovryryvrrvryrryrggryvryorvrvoyogggovyvyrrryrggyyryygvvyoyorgyvrvvyrggygrrvygrggryyoyygvoyyorryrrggovoryorvgyggyyvororgoyrgyrgovoryvrorrryoygryggorvrroygyorrvrvyrgyyryygggyyryovrgryryrgorygrrygyvvogyvrgvyrgrvyyogrggrovrovrrryrvrgyrrrgrgrvryorgyyrvyyyorvogrryvvryyovogvogggogyoyryryvrgryygrrovvyrogoggrovovryvvyrygvgoogggyovyvrryogrrovroyrgyggggyryyryygvyroyrrrggryvgvyyggyvrrovyvvgyrgrvgrogvryyvvryyoryggvyroggygrgvygorvgryrrgrgrorrvoovyyoyvrrvyyoryrogroggoyyorryroyor"
+#inputstring = "roygbv"
 totaltraversed = 0
 
+checkorder = "rvbgyo"
+
+
+inputstring = sorted(inputstring, key=lambda x: checkorder.index(x))
+print(inputstring)
 
 
 def rotate_string(text, d):
@@ -12,21 +18,24 @@ def rotate_string(text, d):
 
     return left_rotation
 
+if inputstring[0] == "r":
+    traversal = rotate_string(traversal, 1)
+
 for char in inputstring:
     count = 1
-    for x in traversal:
-
+    
+    for x  in traversal:
+        
         if x == char:
+            print(traversal, "->", char, "->", count)
             
-            totaltraversed += count
             traversal = rotate_string(traversal, count)
+            totaltraversed += count
+            break
             
-            print(count)
-            
-
 
         else:
             count += 1
 
-print(totaltraversed -1 )     
+print(totaltraversed)     
 

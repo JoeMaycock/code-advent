@@ -1,0 +1,43 @@
+from itertools import permutations
+
+traversal = "roygbv"
+
+inputstring = """yrrvrrrrggrrvogvryryvrgryvyoroyrvrygrrooyggvgrgygooyrrgryoryovryryrrrrrggoryoryryrrvvrrogrryrrvrrrrogvgogrgrggyyyoryrrrvroyoyogvrrrrovgogyyrryorovovyrvovroryroyryryvrrvrrryvoyrgyyyrorgyvrogrvrgrvyvyvryrgyvrrygyryvgvvryyvyyvgrgogoryryrvgrogryrogorgrrrrrgoyvryvrororgvrooryrgyyvvooyyvorvrroovoggyyyvrvvyvyrrgrrgrvrvvyyyryygygrrgvrorryvrryyyrrooovgvggroryorgrrogryrvryoggvorgvyyryyygoorvooryorgryrryvrogyorrryvgvrvvyyryyygvyvoorrgvrgyyryryyrvorovryryvrrvryrryrggryvryorvrvoyogggovyvyrrryrggyyryygvvyoyorgyvrvvyrggygrrvygrggryyoyygvoyyorryrrggovoryorvgyggyyvororgoyrgyrgovoryvrorrryoygryggorvrroygyorrvrvyrgyyryygggyyryovrgryryrgorygrrygyvvogyvrgvyrgrvyyogrggrovrovrrryrvrgyrrrgrgrvryorgyyrvyyyorvogrryvvryyovogvogggogyoyryryvrgryygrrovvyrogoggrovovryvvyrygvgoogggyovyvrryogrrovroyrgyggggyryyryygvyroyrrrggryvgvyyggyvrrovyvvgyrgrvgrogvryyvvryyoryggvyroggygrgvygorvgryrrgrgrorrvoovyyoyvrrvyyoryrogroggoyyorryroyor"""
+
+def rotate_string(text, d):
+    d %= len(text)
+    return text[d:] + text[:d]
+
+
+def calculate_distance(order):
+    current = traversal
+    total = 0
+
+    sorted_input = sorted(inputstring, key=order.index)
+
+    for char in sorted_input:
+        count = current.index(char) + 1
+        total += count
+        current = rotate_string(current, count)
+
+    return total 
+
+
+best_distance = -1
+best_order = None
+
+for p in permutations(traversal):
+    order = "".join(p)
+    distance = calculate_distance(order)
+
+    if distance > best_distance:
+        best_distance = distance
+        best_order = order
+
+print("Maximum distance:", best_distance)
+print("Best order:", best_order)
+
+if best_distance == 5497:
+    print("SUCCESS: Expected answer found!")
+else:
+    print("Expected 5497, but obtained:", best_distance)
