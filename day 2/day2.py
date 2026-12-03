@@ -18,6 +18,8 @@ def rotate_string(text, d):
 
     return left_rotation
 
+
+
 if inputstring[0] == "r":
     traversal = rotate_string(traversal, 1)
 

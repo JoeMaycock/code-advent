@@ -37,7 +37,3 @@ for p in permutations(traversal):
 print("Maximum distance:", best_distance)
 print("Best order:", best_order)
 
-if best_distance == 5497:
-    print("SUCCESS: Expected answer found!")
-else:
-    print("Expected 5497, but obtained:", best_distance)
