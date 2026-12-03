@@ -15,34 +15,19 @@ totalsquarecount = 0
 
 
 def checkbottom(xright, y, difference):
-    
-    #print(f"checking down {difference} from: {xright}, {y}")
-    y += difference # how far down to check for a square
 
-    
-    if y > len(lines):
+    y += difference
+
+    if y >= len(lines):
         return False
-    
-    #print(lines)
-    #print(xright, y)
-    print("checking for bottom right tree at: ", xright, y)
-    if y < len(lines) and (xright ) < len(lines[y]): # check the bottom right
 
-        print( xright, y)
-        
-        if lines[xright][y] == "#": # finds the bottom right tree
-            print("Found bottom right tree at: ", xright, y)
-            print("checking : ", xright-difference, y)
+    if xright < len(lines[y]) and lines[y][xright] == "#":
 
+        if xright - difference >= 0:
+            if lines[y][xright - difference] == "#":
+                return True
 
-
-            if y < len(lines) and (xright - difference) < len(lines[y]): 
-                if lines[xright - difference][y] == "#":# check the bottom left
-                    print("Found bottom left tree at: ", xright - difference, y)
-                    print("found a square")
-                    print("_________________________")
-                    return True
-            print("_________________________")
+    return False
 
 
 
