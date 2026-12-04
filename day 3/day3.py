@@ -31,12 +31,6 @@ def checkbottom(xright, y, difference):
 
 
 
-          
-    
-    return False
-
-
-
 def checktopright(x, remainingString, linenumber): # linenumber is our y value
     count = 1 # because the first character in the remaining string is the one to the right of the tree, so it is 1 away from the tree
     squarecount = 0
